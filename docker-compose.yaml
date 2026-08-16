@@ -1,0 +1,13 @@
+services:
+  noname-server:
+    image: criogaid/noname-server:latest
+    container_name: noname-server
+    restart: unless-stopped
+    ports:
+      - "8082:8082"
+    environment:
+      PORT: "8082"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
